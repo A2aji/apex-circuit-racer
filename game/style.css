@@ -1,0 +1,236 @@
+/* Apex Circuit Racer — HUD, menus and overlays. Dark dusk theme, bold type,
+   panels stay off the road: corners and edges only. */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: linear-gradient(180deg, #1a1030 0%, #4a1e4d 45%, #b3402e 78%, #ff7a1a 100%);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+}
+
+#stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#game-canvas {
+  width: 100vw;
+  height: 100vh;
+  object-fit: contain;
+  background: #2c7a35;
+  display: block;
+}
+
+/* ---- HUD ---- */
+#hud { position: absolute; inset: 0; pointer-events: none; }
+
+.hud-panel {
+  position: absolute;
+  background: rgba(8, 12, 20, 0.72);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  padding: 10px 14px;
+  backdrop-filter: blur(2px);
+}
+
+.hud-left { top: 14px; left: 14px; min-width: 210px; }
+.hud-title {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #ff9a3d;
+}
+.hud-row { font-size: 20px; font-weight: 800; margin-top: 4px; }
+.hud-row.small { font-size: 13px; font-weight: 600; color: #cfd6e4; }
+.hud-row.small b { color: #fff; font-variant-numeric: tabular-nums; }
+
+.hud-center-top { top: 14px; left: 50%; transform: translateX(-50%); text-align: center; }
+#hud-pos { font-size: 30px; font-weight: 900; line-height: 1; color: #ffd166; }
+.hud-sub { font-size: 11px; letter-spacing: 3px; color: #cfd6e4; margin-top: 3px; }
+
+.hud-right { top: 14px; right: 14px; text-align: right; min-width: 190px; }
+.hud-speed { font-size: 40px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+.hud-unit { font-size: 15px; font-weight: 700; color: #cfd6e4; }
+
+#hud-wrongway {
+  position: absolute;
+  top: 108px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #e63946;
+  color: #fff;
+  font-weight: 900;
+  font-size: 22px;
+  letter-spacing: 2px;
+  padding: 8px 20px;
+  border-radius: 8px;
+  animation: blink 0.5s steps(2) infinite;
+}
+
+@keyframes blink { 50% { opacity: 0.35; } }
+
+#hud-center {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 64px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  color: #fff;
+  text-shadow: 0 4px 0 rgba(0, 0, 0, 0.45), 0 0 32px rgba(255, 122, 26, 0.8);
+}
+
+.hud-controls {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 12px;
+  font-weight: 600;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+#hud-minimap {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+}
+
+#btn-mute {
+  position: absolute;
+  right: 14px;
+  bottom: 156px;
+  pointer-events: auto;
+  background: rgba(8, 12, 20, 0.72);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+#btn-mute:hover { background: rgba(255, 122, 26, 0.85); }
+
+/* ---- Overlays ---- */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 8, 24, 0.55);
+  z-index: 5;
+}
+
+.hidden { display: none !important; }
+
+.panel {
+  background: rgba(12, 14, 24, 0.92);
+  border: 1px solid rgba(255, 122, 26, 0.5);
+  border-radius: 16px;
+  padding: 36px 44px;
+  text-align: center;
+  color: #fff;
+  max-width: 560px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+}
+
+.panel h1 {
+  font-size: 58px;
+  line-height: 0.95;
+  font-weight: 900;
+  letter-spacing: 2px;
+  background: linear-gradient(180deg, #ffd166, #ff7a1a 60%, #e63946);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.panel h2 { font-size: 40px; font-weight: 900; letter-spacing: 2px; color: #ffd166; }
+
+.tagline { margin-top: 10px; color: #cfd6e4; font-size: 15px; letter-spacing: 1px; }
+.howto { margin: 18px auto 0; max-width: 440px; color: #e8ecf4; font-size: 15px; line-height: 1.55; }
+.howto b { color: #ffd166; }
+.hint { margin-top: 14px; font-size: 12px; color: #9aa3b5; }
+
+.big-btn {
+  margin-top: 26px;
+  display: inline-block;
+  background: linear-gradient(180deg, #ff9a3d, #ff7a1a);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 14px 42px;
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #b34d00, 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+.big-btn:hover { filter: brightness(1.08); }
+.big-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 #b34d00; }
+
+.ghost-btn {
+  margin-top: 14px;
+  margin-left: 10px;
+  display: inline-block;
+  background: transparent;
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-radius: 10px;
+  padding: 12px 26px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+.ghost-btn:hover { border-color: #ff7a1a; color: #ffd166; }
+
+/* Countdown */
+.countdown { text-align: center; color: #fff; }
+#count-lights { display: flex; gap: 18px; justify-content: center; margin-bottom: 18px; }
+#count-lights span {
+  width: 54px; height: 54px; border-radius: 50%;
+  background: #3a0d0d; border: 4px solid rgba(255, 255, 255, 0.25);
+}
+#count-lights span.on { background: #ff2d2d; box-shadow: 0 0 34px rgba(255, 45, 45, 0.9); }
+#count-num {
+  font-size: 130px; font-weight: 900; line-height: 1;
+  text-shadow: 0 6px 0 rgba(0, 0, 0, 0.4), 0 0 44px rgba(255, 122, 26, 0.7);
+}
+.count-hint { margin-top: 10px; font-size: 15px; color: #cfd6e4; letter-spacing: 2px; }
+
+/* Results */
+.res-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 22px;
+}
+.res-grid div {
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+  padding: 12px 8px;
+}
+.res-grid span { display: block; font-size: 11px; letter-spacing: 2px; color: #9aa3b5; }
+.res-grid b { display: block; margin-top: 6px; font-size: 22px; font-variant-numeric: tabular-nums; }
+#res-laps { margin-top: 16px; }
+.res-lap {
+  display: flex;
+  justify-content: space-between;
+  padding: 7px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
